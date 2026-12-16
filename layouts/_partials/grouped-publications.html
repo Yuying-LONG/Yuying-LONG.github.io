@@ -1,14 +1,82 @@
 {{ $language := .language | default "en" }}
 <div class="publication-list{{ if eq $language "zh" }} chinese-publications{{ end }}">
+  <p class="pub-legend">
+    <span class="pub-legend-swatch" aria-hidden="true"></span>
+    {{ if eq $language "zh" }}
+      浅黄底色卡片表示第一作者论文；点击论文图示可放大查看。
+    {{ else }}
+      Highlighted cards denote first-author publications. Click any figure to enlarge.
+    {{ end }}
+  </p>
 {{ range partial "publication-groups.html" . }}
   {{ if .items }}
   {{ $prefix := .prefix }}
   <section class="publication-group" aria-label="{{ if eq $language "zh" }}{{ .title_zh }}{{ else }}{{ .title }}{{ end }}">
     {{ if eq $language "zh" }}<h3 class="publication-group-title">{{ .title_zh }}</h3>{{ else }}<h2 class="publication-group-title">{{ .title }}</h2>{{ end }}
+    <div class="pub-card-list">
     {{ range $index, $item := .items }}
       {{ partial "publication-citation.html" (dict "item" $item "number" (printf "%s%d" $prefix (add $index 1)) "language" $language) }}
     {{ end }}
+    </div>
   </section>
   {{ end }}
 {{ end }}
 </div>
+
+<div id="pub-figure-modal" class="pub-figure-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="pub-figure-modal-inner">
+    <button type="button" class="pub-figure-modal-close" aria-label="Close">&times;</button>
+    <img id="pub-figure-modal-img" src="" alt="">
+    <div class="pub-figure-modal-footer">
+      <p id="pub-figure-modal-caption"></p>
+      <a id="pub-figure-modal-link" href="">{{ if eq $language "zh" }}查看详情 →{{ else }}View details →{{ end }}</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  if (window.__pubFigureModalBound) return;
+  window.__pubFigureModalBound = true;
+
+  var modal = document.getElementById('pub-figure-modal');
+  if (!modal) return;
+  var img = document.getElementById('pub-figure-modal-img');
+  var caption = document.getElementById('pub-figure-modal-caption');
+  var link = document.getElementById('pub-figure-modal-link');
+  var closeBtn = modal.querySelector('.pub-figure-modal-close');
+
+  function closeModal() {
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.pub-thumb-btn');
+    if (btn) {
+      img.src = btn.dataset.fig || '';
+      img.alt = btn.dataset.caption || 'Publication figure';
+      caption.textContent = btn.dataset.caption || '';
+      if (btn.dataset.url) {
+        link.href = btn.dataset.url;
+        link.style.display = '';
+      } else {
+        link.removeAttribute('href');
+        link.style.display = 'none';
+      }
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      return;
+    }
+    if (e.target === modal || e.target === closeBtn) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      closeModal();
+    }
+  });
+})();
+</script>

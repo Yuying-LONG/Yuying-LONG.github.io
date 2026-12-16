@@ -1,35 +1,97 @@
 {{ $item := .item }}
 {{ $language := .language | default "en" }}
-<div class="numbered-publication">
-  <span class="publication-number">[{{ .number }}]</span>
-  <div class="citation-text">
-    {{ if and (eq $language "zh") $item.Params.citation_zh }}
-      {{ $citation := $item.Params.citation_zh }}
-      {{ delimit $citation.authors "，" }}.
-      <a href="{{ $item.RelPermalink }}">{{ $citation.title }}</a>[J].
-      <em>{{ $citation.publication }}</em>，{{ $item.Date.Format "2006" }}，{{ $citation.volume }}({{ $citation.issue }})：{{ $citation.pages }}.
-    {{- else -}}
-      {{ range $index, $author := ($item.GetTerms "authors") }}
-        {{- if gt $index 0 }}, {{ end -}}
-        {{ if .RelPermalink }}<a href="{{ .RelPermalink }}"{{ if .Page.Params.highlight_name }} class="font-bold"{{ end }}>{{ .LinkTitle }}</a>{{ else }}<span{{ if .Page.Params.highlight_name }} class="font-bold"{{ end }}>{{ .LinkTitle }}</span>{{ end }}
-        {{- if and $item.Params.author_notes (lt $index (len $item.Params.author_notes)) -}}
-          {{- with index $item.Params.author_notes $index -}}<sup title="{{ . }}">*</sup>{{- end -}}
-        {{- end -}}
-      {{ end }}
-      ({{ $item.Date.Format "2006" }}).
-      <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>.
-      {{ $item.RenderString (dict "display" "inline") ($item.Params.publication | default "") }}.
-    {{- end -}}&nbsp;<span class="citation-links">
-      {{- range (partial "functions/build_links" (dict "page" $item "is_list" 1)) -}}
-        {{- $url := .url | default "" -}}
-        {{- if and $url (in .contexts "list") (ne $url "https://doi.org/") (ne $url "http://doi.org/") -}}
-          {{- $label := .label | default (index (dict "pdf" "PDF" "doi" "DOI" "code" "Code" "slides" "Slides" "bibtex" "Cite") .type) | default "Link" -}}
-          {{- if not (urls.Parse $url).Scheme -}}
-            {{- with $item.Resources.GetMatch $url -}}{{- $url = .RelPermalink -}}{{- else -}}{{- $url = $url | relURL -}}{{- end -}}
-          {{- end -}}
-          <a href="{{ $url | safeURL }}" class="citation-link">[{{ $label }}]</a>{{ " " }}
-        {{- end -}}
-      {{- end -}}
-    </span>
+{{ $isLeading := and $item.Params.authors (eq (index $item.Params.authors 0) "admin") }}
+{{ $isJournal := in $item.Params.publication_types "article-journal" }}
+{{ $img := partial "functions/get_featured_image.html" $item }}
+{{ $useZh := and (eq $language "zh") $item.Params.citation_zh }}
+{{ $title := $item.Title }}
+{{ if $useZh }}{{ $title = $item.Params.citation_zh.title }}{{ end }}
+{{ $desc := $item.Params.summary | default $item.Params.abstract }}
+
+<article class="pub-card{{ if $isLeading }} is-leading{{ end }}{{ if not $img }} no-thumb{{ end }}">
+  {{ with $img }}
+  {{ $thumb := .Fit "600x420" }}
+  <div class="pub-thumb-col">
+    <button
+      type="button"
+      class="pub-thumb-btn"
+      data-fig="{{ .RelPermalink }}"
+      data-caption="{{ $title }}"
+      data-url="{{ $item.RelPermalink }}"
+      title="{{ if eq $language "zh" }}点击放大查看图示{{ else }}Click to enlarge figure{{ end }}"
+    >
+      <img
+        src="{{ $thumb.RelPermalink }}"
+        width="{{ $thumb.Width }}"
+        height="{{ $thumb.Height }}"
+        alt="{{ $title }}"
+        loading="lazy"
+      >
+      <span class="pub-thumb-zoom">{{ if eq $language "zh" }}放大{{ else }}Zoom{{ end }}</span>
+    </button>
   </div>
-</div>
+  {{ end }}
+
+  <div class="pub-card-body">
+    <div class="pub-card-header">
+      <span class="pub-badge">{{ .number }}</span>
+      <a href="{{ $item.RelPermalink }}" class="pub-title">{{ $title }}</a>
+    </div>
+
+    <div class="pub-authors">
+      {{ if $useZh }}
+        {{ range $index, $author := $item.Params.citation_zh.authors }}
+          {{- if gt $index 0 }}，{{ end -}}
+          {{- if eq $author "龙玉莹" }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end -}}
+        {{ end }}
+      {{ else }}
+        {{ range $index, $author := ($item.GetTerms "authors") }}
+          {{- if gt $index 0 }}, {{ end -}}
+          {{- if .RelPermalink -}}
+            <a href="{{ .RelPermalink }}"{{ if .Page.Params.highlight_name }} class="pub-author-self"{{ end }}>{{ .LinkTitle }}</a>
+          {{- else -}}
+            <span{{ if .Page.Params.highlight_name }} class="pub-author-self"{{ end }}>{{ .LinkTitle }}</span>
+          {{- end -}}
+          {{- if and $item.Params.author_notes (lt $index (len $item.Params.author_notes)) -}}
+            {{- with index $item.Params.author_notes $index -}}<sup title="{{ . }}">*</sup>{{- end -}}
+          {{- end -}}
+        {{ end }}
+      {{ end }}
+    </div>
+
+    {{ $links := slice }}
+    {{ range (partial "functions/build_links" (dict "page" $item "is_list" 1)) }}
+      {{ $url := .url | default "" }}
+      {{ if and $url (in .contexts "list") (ne $url "https://doi.org/") (ne $url "http://doi.org/") }}
+        {{ $label := .label | default (index (dict "pdf" "PDF" "doi" "DOI" "code" "Code" "slides" "Slides" "bibtex" "Cite") .type) | default "Link" }}
+        {{ if not (urls.Parse $url).Scheme }}
+          {{ with $item.Resources.GetMatch $url }}{{ $url = .RelPermalink }}{{ else }}{{ $url = $url | relURL }}{{ end }}
+        {{ end }}
+        {{ $links = $links | append (dict "url" $url "label" $label) }}
+      {{ end }}
+    {{ end }}
+    {{ if $links }}
+    <div class="pub-links">
+      {{ range $i, $lnk := $links }}
+        {{- if gt $i 0 }}<span class="pub-link-sep">/</span>{{ end -}}
+        <a href="{{ $lnk.url | safeURL }}" target="_blank" rel="noopener noreferrer">{{ $lnk.label }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    <div class="pub-venue-line">
+      {{ if $useZh }}
+        {{ $citation := $item.Params.citation_zh }}
+        <span class="pub-venue-name is-journal is-zh">{{ $citation.publication }}</span>
+        <span class="pub-venue-detail">· {{ $item.Date.Format "2006" }}，{{ $citation.volume }}({{ $citation.issue }})：{{ $citation.pages }}</span>
+      {{ else }}
+        <span class="pub-venue-name{{ if $isJournal }} is-journal{{ else }} is-conf{{ end }}">{{ $item.RenderString (dict "display" "inline") ($item.Params.publication | default "") }}</span>
+        <span class="pub-venue-detail">· {{ $item.Date.Format "2006" }}</span>
+      {{ end }}
+    </div>
+
+    {{ with $desc }}
+    <p class="pub-desc">{{ . }}</p>
+    {{ end }}
+  </div>
+</article>
