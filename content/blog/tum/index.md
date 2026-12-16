@@ -1,5 +1,5 @@
 ---
-title: 🎉 Start academic visiting at TUM
+title: 🎉 Started My Academic Visit at TUM
 summary: I have arrived in Munich, Germany for academic visiting at TUM, host by Prof. Stefan Minner
 date: 2025-09-01
 

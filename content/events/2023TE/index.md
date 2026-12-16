@@ -43,6 +43,6 @@ featured: true
 
 image:
   preview_only: true
-  caption: 'Image credit: [**Unsplash**](https://unsplash.com/photos/bzdhc5b3Bxs)'
+  caption: ''
   focal_point: Right
 ---

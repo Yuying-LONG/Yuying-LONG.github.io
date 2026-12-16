@@ -14,7 +14,7 @@ main:
     url: /blog/
     weight: 13
   - name: 'Teaching & Service'
-    url: services/
+    url: /services/
     weight: 40
   - name: Chinese
     url: /chinese/

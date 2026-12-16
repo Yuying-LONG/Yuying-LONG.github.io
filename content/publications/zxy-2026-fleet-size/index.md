@@ -35,7 +35,7 @@ summary:
 
 tags:
   - Electric vehicle fleet sizing problem
-  - Sharability network
+  - Shareability network
 
 # Display this page in the Featured widget?
 featured: false
@@ -53,7 +53,7 @@ links:
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder.
 image:
-  caption: 'Image credit: [**Unsplash**](https://unsplash.com/photos/pLCdAaMFLTE)'
+  caption: ''
   focal_point: ''
   preview_only: false
 ---

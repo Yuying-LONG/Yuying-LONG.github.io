@@ -1,5 +1,5 @@
 ---
-title: Dynamic and Collaborative Dispatching of Heterogenous Relief Resources considering Fairness
+title: Dynamic and Collaborative Dispatching of Heterogeneous Relief Resources considering Fairness
 
 event: '2023 International Symposium on Emergency Management'
 
@@ -41,6 +41,6 @@ featured: true
 
 image:
   preview_only: true
-  caption: 'Image credit: [**Unsplash**](https://unsplash.com/photos/bzdhc5b3Bxs)'
+  caption: ''
   focal_point: Right
 ---

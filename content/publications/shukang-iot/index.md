@@ -35,7 +35,8 @@ abstract: 'IoT devices are widely adopted in various scenarios to realize real-t
 summary: 'Models heterogeneous IoT data generation rates as time windows and service times in a multi-UAV multi-trip route planning problem, solved via a Tabu Search-based algorithm verified by experimental case studies.'
 
 tags:
-  - Integrated Tractor and Trailer Scheduling
+  - Multi-UAV Route Planning
+  - IoT Data Collection
 
 # Display this page in the Featured widget?
 featured: false
@@ -53,7 +54,7 @@ links:
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder.
 image:
-  caption: 'Image credit: [**Unsplash**](https://unsplash.com/photos/pLCdAaMFLTE)'
+  caption: ''
   focal_point: ''
   preview_only: false
 ---

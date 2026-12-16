@@ -100,7 +100,7 @@ awards:
   awarder_zh: 西南交通大学
 ---
 <p style="text-align: justify;">
-I am a PhD candidate at <a href="https://www.polyu.edu.hk/aae/">The Hong Kong Polytechnic University</a>, supervised by <a href="http://xugangyan.cn/index.html">Dr. Gangyan Xu</a>. During my doctoral studies, I was a visiting scholar at the Technical University of Munich, hosted by <a href="https://www.ot.mgt.tum.de/log/team/minner/">Prof. Stefan Minner</a>. I received my bachelor’s degree from <a href="https://ctt.swjtu.edu.cn/yethan/WebIndexAction">Southwest Jiaotong University</a> in 2020 and my master’s degree from <a href="https://www.hitsz.edu.cn/">Harbin Institute of Technology (Shenzhen)</a> in 2022.
+I am a PhD candidate at <a href="https://www.polyu.edu.hk/aae/">The Hong Kong Polytechnic University</a>, supervised by <a href="http://xugangyan.cn/index.html">Dr. Gangyan Xu</a>, and I have successfully defended my PhD thesis. During my doctoral studies, I was a visiting scholar at the Technical University of Munich, hosted by <a href="https://www.ot.mgt.tum.de/log/team/minner/">Prof. Stefan Minner</a>. I received my bachelor’s degree from <a href="https://ctt.swjtu.edu.cn/yethan/WebIndexAction">Southwest Jiaotong University</a> in 2020 and my master’s degree from <a href="https://www.hitsz.edu.cn/">Harbin Institute of Technology (Shenzhen)</a> in 2022.
 </p>
 
 <p>

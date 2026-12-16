@@ -2,28 +2,70 @@
 <div class="featured-research-section">
   <h2>{{ $block.content.title }}</h2>
   <p class="featured-research-intro">{{ $block.content.text }}</p>
-  <div class="featured-research-grid">
+  <div class="pub-card-list">
     {{ range (where (where site.RegularPages "Section" "publications") "Params.featured" true).ByDate.Reverse }}
-    {{ $item := . }}
-    {{ if and .Params.authors (eq (index .Params.authors 0) "admin") }}
-    <article class="featured-research-card">
-      {{ with partial "functions/get_featured_image.html" . }}
-        {{ $image := .Fit "900x520" }}
-        <a class="featured-research-image" href="{{ $item.RelPermalink }}" aria-label="{{ $item.Title }}"><img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ $item.Title }} — research overview" loading="lazy"></a>
+      {{ if and .Params.authors (eq (index .Params.authors 0) "admin") }}
+        {{ partial "publication-citation.html" (dict "item" . "language" "en") }}
       {{ end }}
-      <div class="featured-research-body">
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        <p class="featured-research-venue">{{ .RenderString (dict "display" "inline") .Params.publication }} · {{ .Date.Format "2006" }}</p>
-        <p class="featured-research-summary">{{ .Params.summary }}</p>
-        <div class="featured-research-links">
-          {{ with .Resources.GetMatch "*.pdf" }}<a href="{{ .RelPermalink }}">PDF</a>{{ end }}
-          {{ with .Params.hugoblox.ids.doi }}<a href="https://doi.org/{{ . }}">DOI</a>{{ end }}
-          <a href="{{ .RelPermalink }}">Details</a>
-        </div>
-      </div>
-    </article>
-    {{ end }}
     {{ end }}
   </div>
-  <p class="featured-research-all"><a href="{{ with site.GetPage "/publications" }}{{ .RelPermalink }}{{ end }}">View all publications</a></p>
+  <p class="featured-research-all"><a href="{{ with site.GetPage "/publications" }}{{ .RelPermalink }}{{ end }}">View all publications →</a></p>
 </div>
+
+<div id="pub-figure-modal" class="pub-figure-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="pub-figure-modal-inner">
+    <button type="button" class="pub-figure-modal-close" aria-label="Close">&times;</button>
+    <img id="pub-figure-modal-img" src="" alt="">
+    <div class="pub-figure-modal-footer">
+      <p id="pub-figure-modal-caption"></p>
+      <a id="pub-figure-modal-link" href="">View details →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  if (window.__pubFigureModalBound) return;
+  window.__pubFigureModalBound = true;
+
+  var modal = document.getElementById('pub-figure-modal');
+  if (!modal) return;
+  var img = document.getElementById('pub-figure-modal-img');
+  var caption = document.getElementById('pub-figure-modal-caption');
+  var link = document.getElementById('pub-figure-modal-link');
+  var closeBtn = modal.querySelector('.pub-figure-modal-close');
+
+  function closeModal() {
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.pub-thumb-btn');
+    if (btn) {
+      img.src = btn.dataset.fig || '';
+      img.alt = btn.dataset.caption || 'Publication figure';
+      caption.textContent = btn.dataset.caption || '';
+      if (btn.dataset.url) {
+        link.href = btn.dataset.url;
+        link.style.display = '';
+      } else {
+        link.removeAttribute('href');
+        link.style.display = 'none';
+      }
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      return;
+    }
+    if (e.target === modal || e.target === closeBtn) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      closeModal();
+    }
+  });
+})();
+</script>
