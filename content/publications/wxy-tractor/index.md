@@ -29,10 +29,10 @@ publication: "In *2023 IEEE International Conference on Systems, Man, and Cybern
 publication_short: "In *2023 IEEE International Conference on Systems, Man, and Cybernetics (SMC)*, 3894–3899"
 venue_tags: ['EI']
 
-abstract: 'Investigates the integrated scheduling of active tractors and passive trailers in airport baggage transport services, formulating an optimization model under flight time windows, capacity, and coupling/decoupling constraints to improve ramp operational efficiency.'
+abstract: 'Airport baggage transport is a key aspect of airport ground handling which involves transporting passenger baggage between the baggage handling center and aircraft stands. Typically, tractors and trailers are used to implement the baggage transport service under the drop-and-pull mode in practice. Efficient airport baggage transport service is essential to reduce flight delays, save airport ground handling costs, and guarantee aviation safety. However, the existing methods for scheduling tractors and trailers perform poorly when dealing with high flight volumes at busy hub airports, leading to delayed responses for baggage transport demands. Besides, few works have explored the significance of the drop-and-pull mode in improving airport baggage transport service equality. Thus, to enhance the efficiency of airport baggage transport service and reduce airport ground handling costs, this paper presents an integrated tractor and trailer scheduling problem under the drop-and-pull mode. Then, an improved Genetic Algorithm (GA) is developed to solve this problem. Finally, simulation experiments are conducted to verify the effectiveness of the model and algorithm.'
 
 # Summary. An optional shortened abstract.
-summary: 'Investigates the integrated scheduling of active tractors and passive trailers in airport baggage transport services, formulating an optimization model under flight time windows, capacity, and coupling/decoupling constraints to improve ramp operational efficiency.'
+summary: 'Presents an integrated tractor and trailer scheduling problem for airport baggage transport under the drop-and-pull mode, and develops an improved Genetic Algorithm (GA) verified through simulation experiments to enhance efficiency and reduce ground handling costs.'
 
 tags:
   - Integrated Tractor and Trailer Scheduling

@@ -29,10 +29,10 @@ publication: "In *2022 IEEE International Conference on Industrial Engineering a
 publication_short: "In *2022 IEEE International Conference on Industrial Engineering and Engineering Management (IEEM)*, 1556–1560"
 venue_tags: ['EI']
 
-abstract: 'Addresses multi-UAV route planning for data collection from large-scale heterogeneous IoT devices by proposing a data-volume-balanced clustering approach and a grouped genetic algorithm with 2-opt local search to balance UAV workloads and reduce mission time.'
+abstract: 'IoT devices are widely adopted in various scenarios to realize real-time data collection. However, it is challenging to efficiently collect the sensing data when IoT devices are physically distributed in remote areas. This paper proposes to use Unmanned Aerial Vehicles (UAVs) to realize efficient data collection from these IoT devices. Specifically, the heterogeneity of IoT devices in terms of data generation rates is considered, which is modelled as different time windows and service time requirements into the UAV routing problem. Besides, a multi-UAV multi-trip route planning model is proposed and a Tabu-Search based solution algorithm is developed. Finally, an experimental case study is conducted that verifies the effectiveness and performance of the proposed method.'
 
 # Summary. An optional shortened abstract.
-summary: 'Addresses multi-UAV route planning for data collection from large-scale heterogeneous IoT devices by proposing a data-volume-balanced clustering approach and a grouped genetic algorithm with 2-opt local search to balance UAV workloads and reduce mission time.'
+summary: 'Models heterogeneous IoT data generation rates as time windows and service times in a multi-UAV multi-trip route planning problem, solved via a Tabu Search-based algorithm verified by experimental case studies.'
 
 tags:
   - Integrated Tractor and Trailer Scheduling

@@ -11,7 +11,8 @@ publication_types: ['paper-conference']
 publication: "In *2021 IEEE International Conference on Industrial Engineering and Engineering Management (IEEM)*, 649–653"
 publication_short: "In *2021 IEEE International Conference on Industrial Engineering and Engineering Management (IEEM)*, 649–653"
 venue_tags: ['EI']
-summary: 'Proposes a dynamic collaborative emergency vehicle dispatching model and a tabu search-based algorithm that jointly optimize system resilience and allocation fairness under surging post-disaster rescue demands.'
+abstract: 'Efficient emergency vehicle dispatching is crucial for emergency response and could reduce human casualties and economic losses. However, during large scale unconventional disasters, rescue demands increase dramatically that traditional vehicle dispatching method cannot well cope with the unbalanced situation, thus bringing about delayed response, uneven treatment, and waste of resources. To address these problems, this paper proposes an effective emergency vehicle dispatching method for resilient and fair emergency response. Firstly, a dynamic emergency vehicle dispatching model is built considering resilience and fairness. Then a collaborative vehicle dispatching method with Tabu Search-based dispatching algorithm is proposed to solve the model. Finally, a simulation case study is carried out to verify the performance of the proposed method.'
+summary: 'Builds a dynamic emergency vehicle dispatching model considering resilience and fairness under large-scale unconventional disasters, solved via a collaborative Tabu Search-based dispatching algorithm.'
 featured: false
 hugoblox:
   ids:
