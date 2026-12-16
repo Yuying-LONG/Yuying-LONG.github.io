@@ -3,7 +3,6 @@ title: Yuying LONG
 name_pronunciation: ''
 first_name: Yuying
 last_name: Long
-pronouns: she/her
 status:
   icon: 🚀
 superuser: true
