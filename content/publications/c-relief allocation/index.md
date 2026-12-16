@@ -26,7 +26,7 @@ publication_types: ['article-journal']
 # Publication name and optional abbreviated publication name.
 publication: "*Journal of Safety Science and Technology*, 20(11), 5–13"
 publication_short: "*Journal of Safety Science and Technology*, 20(11), 5–13"
-venue_tags: ['CSCD', '北大核心']
+venue_tags: ['CSCD', '北大核心', '安全科学 T1']
 
 abstract: "为解决灾后大量不同类型、不同功能且互相耦合的异质应急资源在动态环境下难以高效且公平地协同分配的问题，提出 1 种动态的异质应急资源的公平分配方法。首先，分析异质应急资源分配效率与公平性的度量方法，建立 1 个以分配效率和公平性最大化为目标的整数规划模型；其次，基于滚动时域优化框架，设计动态异质应急资源分配方法；随后，通过大量实验验证本文提出的动态分配方法的有效性，并对影响分配公平性的因素进行分析，给出相应的管理建议。研究结果表明：本文提出的分配方法能实现高效且公平的异质资源协同分配。"
 

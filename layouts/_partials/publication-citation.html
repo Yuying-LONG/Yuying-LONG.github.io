@@ -30,7 +30,8 @@
             {{ $tag := . }}
             {{ $cls := "tier-default" }}
             {{ if hasPrefix $tag "SCI" }}{{ $cls = "tier-sci" }}
-            {{ else if hasPrefix $tag "ABS" }}{{ $cls = "tier-abs" }}
+            {{ else if hasPrefix $tag "CCF" }}{{ $cls = "tier-ccf" }}
+            {{ else if or (hasPrefix $tag "ABS") (in $tag "T1") }}{{ $cls = "tier-abs" }}
             {{ else if or (eq $tag "CSCD") (eq $tag "北大核心") }}{{ $cls = "tier-cscd" }}
             {{ else if eq $tag "EI" }}{{ $cls = "tier-ei" }}
             {{ end }}
