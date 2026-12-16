@@ -5,9 +5,9 @@ summary: '龙玉莹的教育背景、研究兴趣、学术论文及科研服务�
 layout: chinese-cv
 ---
 
-龙玉莹，香港理工大学系统工程博士在读，已完成博士论文答辩，导师为 [Dr. Gangyan Xu](http://xugangyan.cn/index.html)。2020 年获西南交通大学交通运输学士学位，2022 年获哈尔滨工业大学（深圳）交通运输硕士学位。博士期间赴慕尼黑工业大学访问，合作导师为 [Stefan Minner](https://www.ot.mgt.tum.de/log/team/minner/)。主要研究应急运作与智能决策，相关成果发表于 *Advanced Engineering Informatics*、*IEEE Transactions on Engineering Management*、*European Journal of Operational Research* 等期刊。
+我是龙玉莹，香港理工大学博士在读，已完成博士论文答辩，导师为 [Dr. Gangyan Xu](http://xugangyan.cn/index.html)。2020 年获西南交通大学学士学位，2022 年获哈尔滨工业大学（深圳）硕士学位。博士期间赴慕尼黑工业大学访问，合作导师为 [Stefan Minner](https://www.ot.mgt.tum.de/log/team/minner/)。主要研究应急运作与智能决策，相关成果发表于 *Advanced Engineering Informatics*、*IEEE Transactions on Engineering Management*、*European Journal of Operational Research* 等期刊。
 
-<p><strong style="color: #dc2626;">预计于 2026 年毕业，目前正在寻求学术职位。</strong></p>
+<p><strong>我预计于 2026 年毕业，目前正在寻找学术与科研工作机会，欢迎随时邮件联系交流。</strong></p>
 
 - 邮箱：[yuying.long@connect.polyu.hk](mailto:yuying.long@connect.polyu.hk)
 - 个人主页：[Yuying Long](/)
@@ -16,10 +16,10 @@ layout: chinese-cv
 
 ## 教育与访学背景
 
-- 2022.09—至今　[香港理工大学](https://www.polyu.edu.hk/aae/)，系统工程博士在读，已完成答辩
+- 2022.09—至今　[香港理工大学](https://www.polyu.edu.hk/aae/)，博士在读，已完成答辩
 - 2025.09—2026.02　[慕尼黑工业大学](https://www.tum.de/en/)，访问学者
-- 2020.09—2022.06　[哈尔滨工业大学（深圳）](https://www.hitsz.edu.cn/)，交通运输硕士
-- 2016.09—2020.06　[西南交通大学](https://ctt.swjtu.edu.cn/yethan/WebIndexAction)，交通运输学士
+- 2020.09—2022.06　[哈尔滨工业大学（深圳）](https://www.hitsz.edu.cn/)，硕士
+- 2016.09—2020.06　[西南交通大学](https://ctt.swjtu.edu.cn/yethan/WebIndexAction)，学士
 
 ## 参与教学任务
 
