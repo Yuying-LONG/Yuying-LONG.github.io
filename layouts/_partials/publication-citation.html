@@ -22,7 +22,7 @@
         <span class="pub-venue-name is-journal is-zh">{{ $citation.publication }}</span>
         <span class="pub-venue-detail">{{ $citation.volume }}({{ $citation.issue }})：{{ $citation.pages }}</span>
       {{ else }}
-        <span class="pub-venue-name{{ if $isJournal }} is-journal{{ else }} is-conf{{ end }}">{{ $item.RenderString (dict "display" "inline") ($item.Params.publication | default "") }}</span>
+        <span class="pub-venue-name{{ if $isJournal }} is-journal{{ else }} is-conf{{ end }}">{{ $item.RenderString (dict "display" "inline") ($item.Params.publication_short | default $item.Params.publication | default "") }}</span>
       {{ end }}
       {{ with $item.Params.venue_tags }}
         <span class="pub-tier-tags">
