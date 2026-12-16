@@ -3,7 +3,7 @@
 {{ $isLeading := and $item.Params.authors (eq (index $item.Params.authors 0) "admin") }}
 {{ $isJournal := in $item.Params.publication_types "article-journal" }}
 {{ $img := partial "functions/get_featured_image.html" $item }}
-{{ $useZh := and (eq $language "zh") $item.Params.citation_zh }}
+{{ $useZh := $item.Params.citation_zh }}
 {{ $title := $item.Title }}
 {{ if $useZh }}{{ $title = $item.Params.citation_zh.title }}{{ end }}
 {{ $desc := $item.Params.summary | default $item.Params.abstract }}
@@ -43,6 +43,9 @@
         {{ range $index, $author := $item.Params.citation_zh.authors }}
           {{- if gt $index 0 }}，{{ end -}}
           {{- if eq $author "龙玉莹" }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end -}}
+          {{- if and $item.Params.author_notes (lt $index (len $item.Params.author_notes)) -}}
+            {{- with index $item.Params.author_notes $index -}}<sup title="{{ . }}">*</sup>{{- end -}}
+          {{- end -}}
         {{ end }}
       {{ else }}
         {{ range $index, $author := ($item.GetTerms "authors") }}
