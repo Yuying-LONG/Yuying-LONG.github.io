@@ -27,11 +27,12 @@ publication_types: ['paper-conference']
 # Publication name and optional abbreviated publication name.
 publication: "In *Leveraging Transdisciplinary Engineering in a Changing and Connected World: Proceedings of the 30th ISTE International Conference on Transdisciplinary Engineering*, 771–780"
 publication_short: "In *Leveraging Transdisciplinary Engineering in a Changing and Connected World: Proceedings of the 30th ISTE International Conference on Transdisciplinary Engineering*, 771–780"
+venue_tags: ['EI']
 
-abstract: ''
+abstract: 'Reviews UAV-assisted emergency response from an interdisciplinary perspective, synthesizing insights across aeronautical engineering, operations research, communication systems, and disaster management.'
 
 # Summary. An optional shortened abstract.
-summary: 
+summary: 'Reviews UAV-assisted emergency response from an interdisciplinary perspective, synthesizing insights across aeronautical engineering, operations research, communication systems, and disaster management.'
 
 tags:
   - UAV-Assisted Emergency Response

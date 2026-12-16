@@ -27,11 +27,12 @@ publication_types: ['paper-conference']
 # Publication name and optional abbreviated publication name.
 publication: "In *2022 IEEE International Conference on Industrial Engineering and Engineering Management (IEEM)*, 1556–1560"
 publication_short: "In *2022 IEEE International Conference on Industrial Engineering and Engineering Management (IEEM)*, 1556–1560"
+venue_tags: ['EI']
 
-abstract: ''
+abstract: 'Addresses multi-UAV route planning for data collection from large-scale heterogeneous IoT devices by proposing a data-volume-balanced clustering approach and a grouped genetic algorithm with 2-opt local search to balance UAV workloads and reduce mission time.'
 
 # Summary. An optional shortened abstract.
-summary: 
+summary: 'Addresses multi-UAV route planning for data collection from large-scale heterogeneous IoT devices by proposing a data-volume-balanced clustering approach and a grouped genetic algorithm with 2-opt local search to balance UAV workloads and reduce mission time.'
 
 tags:
   - Integrated Tractor and Trailer Scheduling

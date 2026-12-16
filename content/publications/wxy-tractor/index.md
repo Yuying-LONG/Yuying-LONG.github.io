@@ -27,11 +27,12 @@ publication_types: ['paper-conference']
 # Publication name and optional abbreviated publication name.
 publication: "In *2023 IEEE International Conference on Systems, Man, and Cybernetics (SMC)*, 3894–3899"
 publication_short: "In *2023 IEEE International Conference on Systems, Man, and Cybernetics (SMC)*, 3894–3899"
+venue_tags: ['EI']
 
-abstract: ''
+abstract: 'Investigates the integrated scheduling of active tractors and passive trailers in airport baggage transport services, formulating an optimization model under flight time windows, capacity, and coupling/decoupling constraints to improve ramp operational efficiency.'
 
 # Summary. An optional shortened abstract.
-summary: 
+summary: 'Investigates the integrated scheduling of active tractors and passive trailers in airport baggage transport services, formulating an optimization model under flight time windows, capacity, and coupling/decoupling constraints to improve ramp operational efficiency.'
 
 tags:
   - Integrated Tractor and Trailer Scheduling

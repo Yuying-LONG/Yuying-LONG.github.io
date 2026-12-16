@@ -1,42 +1,48 @@
 {{ $item := .item }}
 {{ $language := .language | default "en" }}
-{{ $isLeading := and $item.Params.authors (eq (index $item.Params.authors 0) "admin") }}
+{{ $isLeading := or $item.Params.leading (and $item.Params.authors (eq (index $item.Params.authors 0) "admin")) }}
 {{ $isJournal := in $item.Params.publication_types "article-journal" }}
 {{ $img := partial "functions/get_featured_image.html" $item }}
 {{ $useZh := $item.Params.citation_zh }}
 {{ $title := $item.Title }}
 {{ if $useZh }}{{ $title = $item.Params.citation_zh.title }}{{ end }}
-{{ $desc := $item.Params.summary | default $item.Params.abstract }}
+{{ $desc := "" }}
+{{ if $useZh }}
+  {{ $desc = $item.Params.summary_zh | default $item.Params.summary | default $item.Params.abstract }}
+{{ else }}
+  {{ $desc = $item.Params.summary | default $item.Params.abstract }}
+{{ end }}
 
 <article class="pub-card{{ if $isLeading }} is-leading{{ end }}{{ if not $img }} no-thumb{{ end }}">
-  {{ with $img }}
-  {{ $thumb := .Fit "600x420" }}
-  <div class="pub-thumb-col">
-    <button
-      type="button"
-      class="pub-thumb-btn"
-      data-fig="{{ .RelPermalink }}"
-      data-caption="{{ $title }}"
-      data-url="{{ $item.RelPermalink }}"
-      title="{{ if eq $language "zh" }}点击放大查看图示{{ else }}Click to enlarge figure{{ end }}"
-    >
-      <img
-        src="{{ $thumb.RelPermalink }}"
-        width="{{ $thumb.Width }}"
-        height="{{ $thumb.Height }}"
-        alt="{{ $title }}"
-        loading="lazy"
-      >
-      <span class="pub-thumb-zoom">{{ if eq $language "zh" }}放大{{ else }}Zoom{{ end }}</span>
-    </button>
-  </div>
-  {{ end }}
-
   <div class="pub-card-body">
-    <div class="pub-card-header">
-      <span class="pub-badge">{{ .number }}</span>
-      <a href="{{ $item.RelPermalink }}" class="pub-title">{{ $title }}</a>
+    <div class="pub-meta-line">
+      <span class="pub-year">{{ $item.Date.Format "2006" }}</span>
+      {{ if $useZh }}
+        {{ $citation := $item.Params.citation_zh }}
+        <span class="pub-venue-name is-journal is-zh">{{ $citation.publication }}</span>
+        <span class="pub-venue-detail">{{ $citation.volume }}({{ $citation.issue }})：{{ $citation.pages }}</span>
+      {{ else }}
+        <span class="pub-venue-name{{ if $isJournal }} is-journal{{ else }} is-conf{{ end }}">{{ $item.RenderString (dict "display" "inline") ($item.Params.publication | default "") }}</span>
+      {{ end }}
+      {{ with $item.Params.venue_tags }}
+        <span class="pub-tier-tags">
+          {{ range . }}
+            {{ $tag := . }}
+            {{ $cls := "tier-default" }}
+            {{ if hasPrefix $tag "SCI" }}{{ $cls = "tier-sci" }}
+            {{ else if hasPrefix $tag "ABS" }}{{ $cls = "tier-abs" }}
+            {{ else if or (eq $tag "CSCD") (eq $tag "北大核心") }}{{ $cls = "tier-cscd" }}
+            {{ else if eq $tag "EI" }}{{ $cls = "tier-ei" }}
+            {{ end }}
+            <span class="pub-tier-badge {{ $cls }}">{{ $tag }}</span>
+          {{ end }}
+        </span>
+      {{ end }}
     </div>
+
+    <h3 class="pub-title-heading">
+      <a href="{{ $item.RelPermalink }}" class="pub-title">{{ $title }}</a>
+    </h3>
 
     <div class="pub-authors">
       {{ if $useZh }}
@@ -62,6 +68,10 @@
       {{ end }}
     </div>
 
+    {{ with $desc }}
+    <p class="pub-desc">{{ . }}</p>
+    {{ end }}
+
     {{ $links := slice }}
     {{ range (partial "functions/build_links" (dict "page" $item "is_list" 1)) }}
       {{ $url := .url | default "" }}
@@ -73,28 +83,44 @@
         {{ $links = $links | append (dict "url" $url "label" $label) }}
       {{ end }}
     {{ end }}
-    {{ if $links }}
-    <div class="pub-links">
-      {{ range $i, $lnk := $links }}
-        {{- if gt $i 0 }}<span class="pub-link-sep">/</span>{{ end -}}
-        <a href="{{ $lnk.url | safeURL }}" target="_blank" rel="noopener noreferrer">{{ $lnk.label }}</a>
+    {{ if or $isLeading $links }}
+    <div class="pub-footer-line">
+      {{ if $isLeading }}
+        <span class="pub-role-tag">{{ if eq $language "zh" }}第一作者{{ else }}First author{{ end }}</span>
+      {{ end }}
+      {{ if and $isLeading $links }}<span class="pub-footer-dot">·</span>{{ end }}
+      {{ if $links }}
+      <span class="pub-links">
+        {{ range $i, $lnk := $links }}
+          {{- if gt $i 0 }}<span class="pub-link-sep">/</span>{{ end -}}
+          <a href="{{ $lnk.url | safeURL }}" target="_blank" rel="noopener noreferrer">{{ $lnk.label }}</a>
+        {{ end }}
+      </span>
       {{ end }}
     </div>
-    {{ end }}
-
-    <div class="pub-venue-line">
-      {{ if $useZh }}
-        {{ $citation := $item.Params.citation_zh }}
-        <span class="pub-venue-name is-journal is-zh">{{ $citation.publication }}</span>
-        <span class="pub-venue-detail">· {{ $item.Date.Format "2006" }}，{{ $citation.volume }}({{ $citation.issue }})：{{ $citation.pages }}</span>
-      {{ else }}
-        <span class="pub-venue-name{{ if $isJournal }} is-journal{{ else }} is-conf{{ end }}">{{ $item.RenderString (dict "display" "inline") ($item.Params.publication | default "") }}</span>
-        <span class="pub-venue-detail">· {{ $item.Date.Format "2006" }}</span>
-      {{ end }}
-    </div>
-
-    {{ with $desc }}
-    <p class="pub-desc">{{ . }}</p>
     {{ end }}
   </div>
+
+  {{ with $img }}
+  {{ $thumb := .Fit "520x360" }}
+  <div class="pub-thumb-col">
+    <button
+      type="button"
+      class="pub-thumb-btn"
+      data-fig="{{ .RelPermalink }}"
+      data-caption="{{ $title }}"
+      data-url="{{ $item.RelPermalink }}"
+      title="{{ if eq $language "zh" }}点击放大查看图示{{ else }}Click to enlarge figure{{ end }}"
+    >
+      <img
+        src="{{ $thumb.RelPermalink }}"
+        width="{{ $thumb.Width }}"
+        height="{{ $thumb.Height }}"
+        alt="{{ $title }}"
+        loading="lazy"
+      >
+      <span class="pub-thumb-zoom">{{ if eq $language "zh" }}放大{{ else }}Zoom{{ end }}</span>
+    </button>
+  </div>
+  {{ end }}
 </article>

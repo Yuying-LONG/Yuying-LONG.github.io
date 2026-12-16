@@ -26,11 +26,12 @@ publication_types: ['article-journal']
 # Publication name and optional abbreviated publication name.
 publication: "*Journal of Safety Science and Technology*, 20(11), 5–13"
 publication_short: "*Journal of Safety Science and Technology*, 20(11), 5–13"
+venue_tags: ['CSCD', '北大核心']
 
-abstract: ""
+abstract: "针对灾后动态应急场景下异质救援资源种类多、需求时空差异大且易产生分配不均的问题，本文构建了兼顾效率与公平性的异质应急资源动态协同分配模型，并结合灾情实时演化提出多阶段动态协同优化方法，有效提升了应急响应整体效能与公平性。"
 
 # Summary. An optional shortened abstract.
-summary: ""
+summary: "针对灾后动态应急场景下异质救援资源种类多、需求时空差异大且易产生分配不均的问题，本文构建了兼顾效率与公平性的异质应急资源动态协同分配模型，并结合灾情实时演化提出多阶段动态协同优化方法，有效提升了应急响应整体效能与公平性。"
 
 tags:
   - Dynamic decision-making
