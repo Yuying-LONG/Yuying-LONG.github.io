@@ -248,7 +248,38 @@ html { scrollbar-gutter: stable; }
 @media (max-width: 640px) { .visitor-records-section { padding: 0 1rem; } }
 
 /* Publication cards (editorial layout inspired by yuhanzyh & Halo-949, with right-side compact figure). */
-.pub-legend { display: flex; align-items: center; gap: .5rem; margin: 0 0 1.25rem; font-size: .875rem; color: #475569; text-align: left !important; }
+.pub-toolbar { display: flex; flex-direction: column; gap: .65rem; margin: 0 0 1.25rem; }
+.pub-filter-bar { display: flex; flex-wrap: wrap; gap: .45rem; }
+.pub-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  padding: .3rem .72rem;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: rgba(255, 255, 255, .85);
+  color: #334155;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: all .18s ease;
+}
+.pub-filter-btn:hover { border-color: #818cf8; color: #3730a3; background: #eef2ff; }
+.pub-filter-btn.active { border-color: #4f46e5; background: #4f46e5; color: #ffffff; box-shadow: 0 2px 8px rgba(79, 70, 229, .22); }
+.pub-filter-count {
+  display: inline-block;
+  min-width: 1.2rem;
+  padding: 0 .32rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, .08);
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+}
+.pub-filter-btn.active .pub-filter-count { background: rgba(255, 255, 255, .24); color: #ffffff; }
+.pub-legend { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: .84rem; color: #475569; text-align: left !important; }
 .pub-legend-swatch { display: inline-block; width: 1rem; height: 1rem; border-radius: .25rem; background: #fffee0; border: 1px solid rgba(173, 112, 32, .35); flex-shrink: 0; }
 .pub-card-list { display: flex; flex-direction: column; gap: .9rem; }
 
@@ -470,6 +501,10 @@ html { scrollbar-gutter: stable; }
 #pub-figure-modal-link:hover { text-decoration: underline; }
 
 /* Dark mode for publication cards & modal */
+.dark .pub-filter-btn { background: rgba(30, 41, 59, .82); border-color: #475569; color: #e2e8f0; }
+.dark .pub-filter-btn:hover { border-color: #818cf8; background: #312e81; color: #ffffff; }
+.dark .pub-filter-btn.active { border-color: #6366f1; background: #4f46e5; color: #ffffff; }
+.dark .pub-filter-count { background: rgba(255, 255, 255, .14); }
 .dark .pub-legend { color: #cbd5e1; }
 .dark .pub-legend-swatch { background: rgba(180, 130, 40, .28); border-color: rgba(251, 191, 36, .45); }
 .dark .pub-card { background: rgba(30, 41, 59, .82); border-color: #475569; }

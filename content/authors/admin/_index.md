@@ -34,6 +34,11 @@ education:
   date_start: 2022-09-01
   date_end: ''
   kind: Doctoral Studies
+- area: Visiting Scholar
+  institution: Technical University of Munich
+  date_start: 2025-09-01
+  date_end: '2026-02-28'
+  kind: Academic Visit
 - area: M.S.
   institution: Harbin Institute of Technology (Shenzhen)
   date_start: 2020-09-01
@@ -44,11 +49,6 @@ education:
   date_start: 2016-09-01
   date_end: 2020-06-01
   kind: Bachelor’s Degree
-- area: Visiting Scholar
-  institution: Technical University of Munich
-  date_start: 2025-09-01
-  date_end: '2026-02-28'
-  kind: Academic Visit
 awards:
 - title: HKSAR Government Scholarship Fund - Reaching Out Award 2025/26
   date: '2026-06-17'

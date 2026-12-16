@@ -13,7 +13,7 @@
   {{ $desc = $item.Params.summary | default $item.Params.abstract }}
 {{ end }}
 
-<article class="pub-card{{ if $isLeading }} is-leading{{ end }}{{ if not $img }} no-thumb{{ end }}">
+<article class="pub-card{{ if $isLeading }} is-leading{{ end }}{{ if not $img }} no-thumb{{ end }}" data-leading="{{ if $isLeading }}true{{ else }}false{{ end }}" data-type="{{ if $isJournal }}journal{{ else }}conference{{ end }}">
   <div class="pub-card-body">
     <div class="pub-meta-line">
       <span class="pub-year">{{ $item.Date.Format "2006" }}</span>
