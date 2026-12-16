@@ -17,7 +17,7 @@ publication: "*Journal of Safety and Environment*, 23(5), 1587–1595"
 publication_short: "*Journal of Safety and Environment*, 23(5), 1587–1595"
 venue_tags: ['CSCD', '北大核心']
 leading: true
-summary_zh: '针对灾后路网受损场景下的应急响应问题，本文研究了货车与无人机协同的应急响应策略与调度优化，构建了最小化响应时间的集成调度模型，并设计三阶段禁忌搜索算法协同优化货车路径与无人机作业。'
+summary_zh: '为了弥补现有货车-无人机应用策略在灾后应急响应调度过程中的不足，进一步提高城市应急响应效率，本文在对两种货车-无人机协同响应策略进行分析的基础上，提出了货车-无人机飞行伙伴响应策略，建立了以响应时间最小化为目标的混合整数规划模型，并设计了基于禁忌搜索的三阶段求解算法进行仿真验证。'
 summary: 'Truck-drone collaboration and scheduling optimization for post-disaster emergency response.'
 abstract: 'This study examines truck-drone collaboration for post-disaster emergency response. It formulates an integrated scheduling model to minimize response time and develops a three-phase tabu-search algorithm to coordinate truck routes and drone operations.'
 tags:
